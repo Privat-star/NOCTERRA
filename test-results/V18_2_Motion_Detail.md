@@ -1,6 +1,6 @@
 # V18.2 — Motion & Detail
 
-Status: experimental, render pending.
+Status: experimental, render started on 2026-12-02 (reported by project owner); result pending.
 
 Baseline: V18.1 Test 02 (`workflows/NOCTERRA_V18_1_Test_02.json`). The project owner reported that the baseline looked good on a desktop monitor and was among the best results so far. No independent measurement of that render is recorded here.
 
