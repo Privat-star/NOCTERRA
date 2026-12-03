@@ -42,7 +42,9 @@ if (-not $found) {
     Write-Host 'Lade den offiziellen Python-3.12.10-Installer von python.org herunter.'
     $url = 'https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe'
     $sha = '67B5635E80EA51072B87941312D00EC8927C4DB9BA18938F7AD2D27B328B95FB'
-    $download = Join-Path $tools 'python-3.12.10-amd64.exe'
+    $downloadDir = Join-Path $env:LOCALAPPDATA 'NOCTERRA\Downloads'
+    New-Item -ItemType Directory -Force -Path $downloadDir | Out-Null
+    $download = Join-Path $downloadDir 'python-3.12.10-amd64.exe'
     $installTo = Join-Path $env:LOCALAPPDATA 'NOCTERRA\Python312'
     try {
         if (-not (Test-Path -LiteralPath $download)) {
