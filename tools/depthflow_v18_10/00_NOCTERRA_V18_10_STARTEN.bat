@@ -1,52 +1,38 @@
-﻿@echo off
+@echo off
 setlocal
-chcp 65001 >nul
 cd /d "%~dp0"
-title NOCTERRA V18.10 - DepthFlow Camera Stability
+title NOCTERRA V18.10.1 - DepthFlow FIX
 
 echo.
 echo ============================================================
-echo    NOCTERRA V18.10 - SOFT CINEMATIC CAMERA TEST
- echo    5 seconds / 16 FPS / Stable geometric camera path
- echo    Separate installation: does NOT modify ComfyUI
- echo ============================================================
+echo   NOCTERRA V18.10.1 - INSTALLATION UND VIDEO-START
+echo   5 Sekunden / 16 FPS / konstante Kamerafahrt
+ echo   ComfyUI wird NICHT veraendert.
+echo ============================================================
 echo.
+echo [1/3] Python pruefen; bei Bedarf lokal installieren...
 
-set "PYCMD="
-py -3.12 -c "import sys" >nul 2>&1 && set "PYCMD=py -3.12"
-if not defined PYCMD py -3.11 -c "import sys" >nul 2>&1 && set "PYCMD=py -3.11"
-if not defined PYCMD py -3.13 -c "import sys" >nul 2>&1 && set "PYCMD=py -3.13"
-if not defined PYCMD py -3.10 -c "import sys" >nul 2>&1 && set "PYCMD=py -3.10"
-if not defined PYCMD (
-    python -c "import sys; assert (3,10) <= sys.version_info[:2] < (3,14)" >nul 2>&1 && set "PYCMD=python"
-)
-if not defined PYCMD (
-    if exist "%LOCALAPPDATA%\Comfy-Desktop\ComfyUI-Installs\ComfyUI\standalone-env\Scripts\python.exe" (
-        set "PYCMD=%LOCALAPPDATA%\Comfy-Desktop\ComfyUI-Installs\ComfyUI\standalone-env\Scripts\python.exe"
-        set "FROM_COMFY=1"
-    )
-)
-if not defined PYCMD (
-    echo ERROR: Kein passendes Python 3.10-3.13 gefunden.
-    echo Bitte Python 3.12 von python.org installieren.
-    pause
-    exit /b 1
-)
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0NOCTERRA_PYTHON_VORBEREITEN.ps1"
+if errorlevel 1 goto failed
 
-if defined FROM_COMFY (
-    "%PYCMD%" "%~dp0NOCTERRA_SETUP_UND_START.py"
-) else (
-    call %PYCMD% "%~dp0NOCTERRA_SETUP_UND_START.py"
-)
-if errorlevel 1 (
-    echo.
-    echo FEHLER: Siehe LOGS\depthflow_start.log fuer Details.
-    pause
-    exit /b 1
-)
+if not exist "%~dp0LOCAL_TOOLS\python_path.txt" goto failed
+set /p "NOCTERRA_PYTHON="<"%~dp0LOCAL_TOOLS\python_path.txt"
+if not exist "%NOCTERRA_PYTHON%" goto failed
+
+echo [2/3] DepthFlow vorbereiten (beim ersten Mal Internet erforderlich)...
+"%NOCTERRA_PYTHON%" "%~dp0NOCTERRA_SETUP_UND_START.py"
+if errorlevel 1 goto failed
 
 echo.
-echo NOCTERRA V18.10: Der lokale 5-Sekunden-Test ist abgeschlossen.
-echo Ein MP4 wurde erzeugt. Bitte auf Farb- und Kamerastabilitaet pruefen.
+echo [3/3] ERFOLG! 5-Sekunden-MP4 wurde gespeichert.
+echo.
 pause
-endlocal
+exit /b 0
+
+:failed
+echo.
+echo FEHLER. Bitte das vollstaendige Fenster oder LOGS\depthflow_start.log schicken.
+echo Es wurde NICHTS an ComfyUI geaendert.
+echo.
+pause
+exit /b 1
