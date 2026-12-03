@@ -43,3 +43,18 @@ SHA-256: `4c6f3c7f9c6d0f9e8055ff4266f0350810111c77403db70d5d417e013a72d549`
 | BILDER/NOCTERRA_V188_KF_02_END.png | `e10a238673b5cc8aafd4599fe3ffbd33d84a98c6eccf859cb27a441f56db85fe` |
 
 **Ablagegrenze:** Das Paket wurde in dieser ChatGPT-Sitzung als Download bereitgestellt. Kein direkter Nextcloud-Upload vom Assistenten behauptet. GitHub dokumentiert hier das Paket und die Prüfsummen; die eigentlichen Python-/JSON-Dateien befinden sich im Paket, bis sie über einen separaten gesicherten GitHub-Datei-Upload übernommen werden.
+
+
+## Durchführung auf dem Anwender-PC – 2026-12-03 09:01:02 CET
+
+Der Anwender hat das lokale BAT-Ausgabeprotokoll des V18.8-Autostarts bereitgestellt:
+
+- Alle drei Keyframes im ComfyUI-Shared-Eingabeordner installiert und jeweils SHA-256-geprüft.
+- Lokale ComfyUI-API `http://127.0.0.1:8188` erfolgreich erreichbar.
+- Knoten, Modelle und Pflichtparameter erfolgreich geprüft.
+- Konfiguration: zwei unabhängige 37-Frame-Clips, 16 FPS, zwei frische Startbilder.
+- Renderauftrag von ComfyUI angenommen, Auftrags-ID `5d12f10d-71b9-4963-83a2-32b2f609b3cd`.
+- Vier erwartete Dateien: `SHOT_01_RAW`, `SHOT_01_DETAIL`, `SHOT_02_RAW`, `SHOT_02_DETAIL`.
+- Vorgesehener Ausgabeordner: `Nextcloud/Nocterra/NOCTERRA/V18_8`.
+
+**Status: Start bestätigt; Renderabschluss, Vorhandensein der MP4-Dateien, Cloud-Synchronisierung und Qualitätsgewinn noch nicht geprüft.**
