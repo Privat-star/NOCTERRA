@@ -13,7 +13,7 @@ import traceback
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
-VENV=HERE/".depthflow_venv"
+VENV=Path(os.environ.get("LOCALAPPDATA", str(Path.home()/"AppData"/"Local")))/"NOCTERRA"/"V18_10_DEPTHFLOW"/"venv"
 LOGDIR=HERE/"LOGS"
 LOGDIR.mkdir(exist_ok=True)
 LOG=LOGDIR/"depthflow_start.log"
@@ -45,8 +45,9 @@ def main():
     if not ((3,10)<=sys.version_info[:2]<(3,14)):
         raise RuntimeError("Please use Python 3.10-3.13 (Python 3.12 recommended)")
     py=VENV/"Scripts"/"python.exe" if os.name=='nt' else VENV/"bin"/"python"
+    VENV.parent.mkdir(parents=True,exist_ok=True)
     if not py.exists():
-        note("Creating dedicated Python virtual environment (does NOT change ComfyUI)...")
+        note("Creating Python environment OUTSIDE Nextcloud (does NOT change ComfyUI)...")
         run([sys.executable,"-m","venv",str(VENV)])
     marker=VENV/"NOCTERRA_DEPTHFLOW_READY_v1.0.1"
     if not marker.exists():
