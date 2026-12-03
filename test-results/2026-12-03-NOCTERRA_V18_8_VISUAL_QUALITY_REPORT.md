@@ -99,3 +99,16 @@ Shot 1 slightly darkens: average grayscale luminance **82.6→77.3**. Shot 2 sta
 **Overall: CONTINUE TO A TARGETED V18.9 DIAGNOSTIC, not full production.**
 
 A downloadable local ZIP report contains contact sheets, a frame-31–36 diagnostic, a clip-boundary comparison, and per-frame measurement data. The ZIP is **not claimed to be uploaded directly to Nextcloud**.
+
+
+## User-directed motion policy and new V18.9 duration hypothesis (December 3, 2026)
+
+The project owner proposes that **FLF conditioning may restore detail close to the forced last keyframe**, explaining the V18.8 end-of-shot rebound, and suggests testing even shorter clips (~1 second) with a new sharp endpoint each time. This is a credible **untested hypothesis**, not an established explanation for all quality improvements. The late frame snap in Shot 1 is a concurrent warning: endpoint enforcement may itself cause temporal discontinuity.
+
+**Mandatory director's rule:** The camera must glide with a smooth, constant intended speed across a scene. **No unrequested acceleration, deceleration, zoom pulses, walking/handheld shake, or hard changes of heading.** Deliberately faster motion is permitted only at specified shot/storyboard moments. Pixel-wise smoothness must be validated, not inferred from prompt prose.
+
+**Proposed controlled experiment:** A/B-compare one *17-frame* segment (~1 s between first and last frame at 16 FPS) against the current *37-frame* segment (~2.25 s between first and last frame). Both counts conform to the standard Wan `4n + 1` frame convention, subject to confirming this specific SVI FLF node accepts 17. Keep scene, intended physical travel speed, models, step counts, FPS, and comparable frame quality fixed. Use endpoints corresponding to the same constant physical camera path at t=1.0 and t=2.25 seconds; a fixed distance for both clips would change speed and invalidate the comparison.
+
+Evaluate independently: full-frame sharpness trajectory, frame-to-frame camera motion vectors (median velocity and variance), endpoint snap magnitude, geometry drift and deformations, and seam errors with the following segment. If 17-frame clips cannot produce smooth intermediate frames or entail too much endpoint snapping, return to 37 frames. Do not solve flicker by indiscriminately adding or interpolating frames.
+
+**Open engineering decision:** Consider geometry/depth-guided or explicit camera-path rendering, followed by restrained generated animation for vegetation, water, and creatures, if image-to-video prompting alone cannot enforce smooth translational camera movement.
