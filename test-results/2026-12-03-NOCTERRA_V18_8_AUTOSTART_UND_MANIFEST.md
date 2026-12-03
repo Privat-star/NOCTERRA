@@ -71,3 +71,8 @@ SHA-256: `4c6f3c7f9c6d0f9e8055ff4266f0350810111c77403db70d5d417e013a72d549`
 2. Compare quality retention against V18.7; do not infer success solely from successful queue submission.
 3. Inspect the final FLF frames for artifacts, frame jumps, and geometry drift.
 4. Only rejoin independent shots once within-shot detail retention is acceptable.
+
+
+## Final test outcome (December 3, 2026)
+
+The user supplied all four MP4 outputs. Both 37-frame clips completed at 16 FPS. The objective frame analysis found substantially improved short-term edge-detail retention compared with V18.7, but an abrupt late-frame change in Shot 1, nearly static camera motion, and a nonidentical clip boundary. **The test is complete; production quality is not yet achieved.** See [full V18.8 frame analysis](2026-12-03-NOCTERRA_V18_8_VISUAL_QUALITY_REPORT.md). No direct Nextcloud upload is claimed.
