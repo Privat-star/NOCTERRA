@@ -41,3 +41,34 @@ Hinweis: Dieser Bilddetail-Indikator ist kein unabhängiger visueller Qualitäts
 4. 16 FPS beibehalten, keine RIFE-Interpolation. 880×1584 Hochformat entspricht dem Test, nicht einem 16:9-Landschaftsvideo; Zielseitenverhältnis vor Serienproduktion entscheiden.
 5. Vor langen Sequenzen Akzeptanzkriterien festlegen: Schärfeverlauf, keine Bildsprünge, nachvollziehbarer Kameraversatz, Stabilität von Motiven, reproduzierbare Endframe-Übergabe.
 6. Medien selbst in Nextcloud/NOCTERRA ablegen; Repository dokumentiert nur Manifest und Code, nicht die großen MP4-Dateien. Der Upload auf Nextcloud ist noch nicht durch den Assistenten bestätigt.
+
+
+## Nachtrag – direkter Vergleich V18.6 vs. V18.7 und korrigierte Zielklärung
+
+**Das Produktionsziel war von Anfang an 2–2,5 Sekunden pro Shot, nicht eine Gesamtfilmlänge von 5 Sekunden.** V18.7 enthält zwei auf jeweils 37 Frames bei 16 FPS gestellte Shots (~2,31 s je Shot vor der Verkettung); daraus entstand eine **61-Frame-Gesamtausgabe mit 3,8125 s**. Die Differenz von 13 Frames gegenüber 37+37 weist auf Überlappung/Trimming hin, ohne bereits nachzuweisen, an welcher Node dies erfolgt. Für die Ergebnisbewertung ist nur die tatsächlich gespeicherte Länge relevant.
+
+### Vergleich der relativen Kantendetailzeichnung gegenüber dem jeweiligen ersten Frame
+Messverfahren: Laplace-Varianz auf Graubild mit 440×792 Pixeln; **kein direkter Qualitätsprozentsatz** und **kein Maß der physikalischen Auflösung**. Die Detailbeibehaltung berücksichtigt teils andere Bildinhalte/Motion; visuelle Bewertung zusätzlich erforderlich.
+
+| Zeit | V18.6 DETAIL | V18.7 DETAIL |
+|---|---:|---:|
+| 0,00 s | 100 % | 100 % |
+| 0,50 s | 53,1 % | 68 % |
+| ~0,94/1,00 s | 51,9 % | ca. 65 % |
+| 1,50 s | 42,1 % | 61,2 % |
+| 1,875 s | 41,4 % | 37,3 % |
+| 2,8125 s | 33,8 % | 18,9 % |
+| 3,750 s | 29,5 % | 16,6 % |
+
+**Fazit:** V18.7 zeigt bei sehr frühen Frames weniger Detailverlust, ist im Bereich 1,9–3,75 s gegenüber V18.6 jedoch schlechter. Gegen Ende V18.7 bleiben nur ~17 % des initialen Kantendetail-Indikators; V18.6 bei identischer Zeit ~30 %. Das Ziel »kurze Shots = zuverlässig stabilere Bildschärfe« ist **nicht erreicht**. Bereits im ersten Shot tritt Verlust auf – nicht nur an der Nahtstelle.
+
+### RAW vs DETAIL
+DETAIL hat höhere Kantenbetonung durch die Bildnachschärfung, aber der relative Verlauf ist fast identisch: RAW ~16,3 %, DETAIL ~16,6 % am Ende. Keine reale Rekonstruktion verloren gegangener Geometrie oder Textur. DETAIL ist visuell geringfügig vorteilhafter, beide nicht produktionsreif. Durchschnittliche Luminanz DETAIL ~73,2 → ~64,5 (−11,9 %), Luminanzstreuung ~47,8 → ~31,4 (−34,4 %): sichtbare Abdunklung und geringerer Kontrast, wobei veränderte Szeneninhalte mitwirken.
+
+### Konkrete nächste Version: V18.8 – Isolationsversuch
+
+1. **Nur Shot 1** mit 37 Frames bei 16 FPS, gleicher 880×1584-Testauflösung, gleicher high/low-noise Sampler-Einstellung; RAW speichern. Keine zweite Szene, keine latente Weitergabe. Aufwand etwa die Hälfte des heutigen vollständigen Durchlaufs; keine feste Zeit zusagen.
+2. Film bei 0/0,5/1/1,5/2,25 s prüfen: Verlust tritt im Originalshot auf oder erst durch die Verkettung? Bilder und Prompt dokumentieren.
+3. Separat den zweiten Shot **mit frisch bereitgestelltem, scharfem Start-Keyframe** berechnen; wenn erste 37 Frames bereits unscharf, FLF-Verhalten/Weight und Sampling schrittweise A/B-testen.
+4. Unterschiedliche, in der Kamerafahrtrichtung plausibel versetzte, aber stilistisch identische Keyframes verwenden. Keine widersprüchlichen Geschwindigkeits- oder Bewegungsanweisungen; kein RIFE und keine FPS-Änderung.
+5. Zwei Shots nur dann wieder verkoppeln, wenn beide einzeln scharf bleiben und die Naht keine Sprünge zeigt. Vor 30 s/3 min müssen die Akzeptanzkriterien erfüllt sein.
