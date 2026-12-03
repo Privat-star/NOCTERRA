@@ -28,9 +28,9 @@ This is an experimental method, **not yet a proven solution**. Early tests showe
 | --- | --- | --- |
 | V18.6 | Longer multi-scene continuity | Significant late-stage loss of fine detail |
 | V18.7 | Two short sections with three keyframes | Rendered; continuity structure worked, but sharpness deteriorated |
-| V18.8 | Independent 37-frame shots with sharper target keyframes | Successfully submitted to the user's local ComfyUI queue; visual quality results pending |
+| V18.8 | Independent 37-frame shots with sharper target keyframes | Rendered and analyzed; sharpness retention improved, but motion and transition remain problematic |
 
-See the [V18.8 technical report](test-results/2026-12-03-NOCTERRA_V18_8_AUTOSTART_UND_MANIFEST.md) and [V18.7 analysis](test-results/2026-12-03-NOCTERRA_V18_7_VIDEOAUSWERTUNG.md).
+See the [V18.8 frame-level quality analysis](test-results/2026-12-03-NOCTERRA_V18_8_VISUAL_QUALITY_REPORT.md), [V18.8 technical report](test-results/2026-12-03-NOCTERRA_V18_8_AUTOSTART_UND_MANIFEST.md), and [V18.7 analysis](test-results/2026-12-03-NOCTERRA_V18_7_VIDEOAUSWERTUNG.md).
 
 ## Technical baseline
 
