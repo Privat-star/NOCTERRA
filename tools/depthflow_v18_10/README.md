@@ -1,6 +1,6 @@
 # NOCTERRA V18.10 — DepthFlow stability pilot
 
-This repository directory contains **source code** for the separate one-click pilot. For the actual user-ready Windows ZIP, use the package generated in the corresponding NOCTERRA conversation. The ZIP also includes the copyrighted NOCTERRA keyframe under `BILDER/NOCTERRA_JUNGLE_START.png` (the media is **not** published in this repository).
+This repository directory contains **source code** for the separate one-click pilot. For the actual user-ready Windows ZIP, use **V18.10.1 AUTOFIX** rather than the original V18.10 archive. The corrected starter installs Python 3.12 if required. See the [startup fix report](../../test-results/2026-12-03-NOCTERRA_V18_10_1_AUTOSTART_FIX.md). The ZIP also includes the copyrighted NOCTERRA keyframe under `BILDER/NOCTERRA_JUNGLE_START.png` (the media is **not** published in this repository).
 
 ## Purpose
 
@@ -8,7 +8,7 @@ Replace repeated SVI FLF clip generation with a deterministic five-second **2.5D
 
 ## How to run
 
-Extract the entire ZIP. Double-click `00_NOCTERRA_V18_10_STARTEN.bat`. The BAT selects Python 3.10–3.13, launches `NOCTERRA_SETUP_UND_START.py`, which creates a dedicated virtualenv, pins `depthflow==1.0.1`, installs an FFmpeg helper, and calls `NOCTERRA_DEPTHFLOW_RENDER.py`.
+Extract the entire ZIP. Double-click `00_NOCTERRA_V18_10_STARTEN.bat`. The BAT selects Python 3.10–3.13, launches `NOCTERRA_SETUP_UND_START.py`, which creates a dedicated virtualenv **outside the Nextcloud sync root** at `%LOCALAPPDATA%\\NOCTERRA\\V18_10_DEPTHFLOW\\venv`, pins `depthflow==1.0.1`, installs an FFmpeg helper, and calls `NOCTERRA_DEPTHFLOW_RENDER.py`.
 
 The first run downloads third-party Python packages and potentially depth-estimator models; plan disk space and network access. The existing ComfyUI Python/weights are untouched. Output is written to the local Nextcloud-synchronized `Nocterra/NOCTERRA/V18_10_DEPTHFLOW` directory if it exists.
 
