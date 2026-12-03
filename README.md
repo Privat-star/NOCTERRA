@@ -50,3 +50,7 @@ See the [V18.9 render evaluation](test-results/2026-12-03-NOCTERRA_V18_9_RENDER_
 Project videos, reference images, and source audio are stored separately from this repository. Large media assets are not automatically published to GitHub. Do not commit credentials, private share links, personal information, or other sensitive material.
 
 **Community contributions, technical feedback, and reproducible test results are welcome.**
+
+## Camera stability research
+
+A [December 2026 source-backed research report](research/2026-12-03-VIDEO_CAMERA_STABILITY_OPEN_SOURCE_RESEARCH.md) examines a likely FLF final-latent discontinuity, Wan2.2 Fun Camera Control, deterministic DepthFlow camera paths, and other open-weight video models. **No production solution is considered validated until rendered and measured on the target workstation.**
