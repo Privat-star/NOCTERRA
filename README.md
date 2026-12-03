@@ -28,9 +28,10 @@ This is an experimental method, **not yet a proven solution**. Early tests showe
 | --- | --- | --- |
 | V18.6 | Longer multi-scene continuity | Significant late-stage loss of fine detail |
 | V18.7 | Two short sections with three keyframes | Rendered; continuity structure worked, but sharpness deteriorated |
-| V18.8 | Independent 37-frame shots with sharper target keyframes | Rendered and analyzed; sharpness retention improved, but motion and transition remain problematic |
+| V18.8 | Independent 37-frame shots with sharper target keyframes | Rendered and analyzed; improved detail retention, but temporal discontinuities and weak camera motion |
+| V18.9 | Three 17-frame shots vs one 37-frame reference at matched camera speed | One-click diagnostic package prepared; real render pending |
 
-See the [V18.8 frame-level quality analysis](test-results/2026-12-03-NOCTERRA_V18_8_VISUAL_QUALITY_REPORT.md), [V18.8 technical report](test-results/2026-12-03-NOCTERRA_V18_8_AUTOSTART_UND_MANIFEST.md), and [V18.7 analysis](test-results/2026-12-03-NOCTERRA_V18_7_VIDEOAUSWERTUNG.md).
+See the [V18.9 camera stability experiment](test-results/2026-12-03-NOCTERRA_V18_9_CAMERA_STABILITY_AB_TEST.md), [V18.8 frame-level quality analysis](test-results/2026-12-03-NOCTERRA_V18_8_VISUAL_QUALITY_REPORT.md), [V18.8 technical report](test-results/2026-12-03-NOCTERRA_V18_8_AUTOSTART_UND_MANIFEST.md), and [V18.7 analysis](test-results/2026-12-03-NOCTERRA_V18_7_VIDEOAUSWERTUNG.md).
 
 ## Technical baseline
 
