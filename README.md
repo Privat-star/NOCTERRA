@@ -30,6 +30,7 @@ This is an experimental method, **not yet a proven solution**. Early tests showe
 | V18.7 | Two short sections with three keyframes | Rendered; continuity structure worked, but sharpness deteriorated |
 | V18.8 | Independent 37-frame shots with sharper target keyframes | Rendered and analyzed; improved detail retention, but temporal discontinuities and weak camera motion |
 | V18.9 | Three 17-frame shots vs one 37-frame reference at matched camera speed | Rendered and analyzed; **failed**: sharpness/color pulsing and visible segment discontinuities |
+| V18.10 | DepthFlow deterministic 5-second parallax camera pilot | One-click package and source code prepared; first user render pending |
 
 See the [V18.9 render evaluation](test-results/2026-12-03-NOCTERRA_V18_9_RENDER_EVALUATION.md), [V18.9 camera stability experiment](test-results/2026-12-03-NOCTERRA_V18_9_CAMERA_STABILITY_AB_TEST.md), [V18.8 frame-level quality analysis](test-results/2026-12-03-NOCTERRA_V18_8_VISUAL_QUALITY_REPORT.md), [V18.8 technical report](test-results/2026-12-03-NOCTERRA_V18_8_AUTOSTART_UND_MANIFEST.md), and [V18.7 analysis](test-results/2026-12-03-NOCTERRA_V18_7_VIDEOAUSWERTUNG.md).
 
@@ -54,3 +55,5 @@ Project videos, reference images, and source audio are stored separately from th
 ## Camera stability research
 
 A [December 2026 source-backed research report](research/2026-12-03-VIDEO_CAMERA_STABILITY_OPEN_SOURCE_RESEARCH.md) examines a likely FLF final-latent discontinuity, Wan2.2 Fun Camera Control, deterministic DepthFlow camera paths, and other open-weight video models. **No production solution is considered validated until rendered and measured on the target workstation.**
+
+- [V18.10 DepthFlow stability test](research/2026-12-03-NOCTERRA_V18_10_DEPTHFLOW_PILOT.md) · [One-click source files](tools/depthflow_v18_10/README.md).
