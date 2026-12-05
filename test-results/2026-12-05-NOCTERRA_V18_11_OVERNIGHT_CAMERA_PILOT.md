@@ -31,7 +31,7 @@
 
 `NOCTERRA_V18_11_NACHTRENDER_PAKET.zip` built for download from the conversation. Contains source image, BOM-free BAT, Windows PowerShell helper and setup instructions.
 
-**SHA-256 (after final CRLF repack)**: see release manifest in final package. The BAT downloads workflow JSON from the **public** NOCTERRA repository, verifies parsable ComfyUI JSON, tries to copy the source image to the ComfyUI Desktop input path, and leaves execution to the ComfyUI UI. A second BAT locates the generated `NOCTERRA/V18_11_*` outputs from known ComfyUI paths and copies them into the user's locally synchronized `~/Nextcloud/Nocterra/NOCTERRA/V18_11_FUN_CAMERA` directory. No direct server/cloud upload.
+**Final ZIP SHA-256:** `8136d5631fc80259a535884576fc3c7a42c261072a3c35bc967534ff35e0055d` (2,989,189 bytes; CRC-verified). The BAT downloads workflow JSON from the **public** NOCTERRA repository, verifies parsable ComfyUI JSON, tries to copy the source image to the ComfyUI Desktop input path, and leaves execution to the ComfyUI UI. A second BAT locates the generated `NOCTERRA/V18_11_*` outputs from known ComfyUI paths and copies them into the user's locally synchronized `~/Nextcloud/Nocterra/NOCTERRA/V18_11_FUN_CAMERA` directory. No direct server/cloud upload.
 
 **Preflight:** the required 2 x ~14.25 GB camera checkpoint downloads are external and large. The desktop install may need newer core nodes. RTX4090 performance reference from Comfy Org: about 84% VRAM usage and ~8–9 minutes for 81 frames at 640x640 on RTX4090D, which is not a guaranteed local time or quality.
 
