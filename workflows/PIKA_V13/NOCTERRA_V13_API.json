@@ -1,0 +1,189 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "NOCTERRA_V13_START_1536x864.png"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "NOCTERRA_V13_END_PATHLEFT_1536x864.png"
+    }
+  },
+  "3": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "4": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "5": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "7": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "3",
+        0
+      ],
+      "lora_name": "pika_h3_flex_fl2va_v1_bf16.safetensors",
+      "strength_model": 1
+    }
+  },
+  "8": {
+    "class_type": "MiniMaxH3ImageToVideo",
+    "inputs": {
+      "clip": [
+        "4",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ],
+      "first_frame": [
+        "1",
+        0
+      ],
+      "last_frame": [
+        "2",
+        0
+      ],
+      "prompt": "How the reference pictures align with the target video: Image ONE is the exact starting frame, Image TWO is the target at 5.17 s. Both are derived from the SAME original high-resolution NOCTERRA scene. In the FIRST image, the dirt footpath is on the LEFT, with a turquoise rushing river on the RIGHT. The SECOND image moves the viewpoint visually FORWARD AND ALONG THE LEFT PATH, not into the river. Keep fixed landmarks, continuous natural light, blue planet and waterfalls.\n\nintegrated_multimodal_description: [Shot 1] Realistic cinematic documentary camera tracking, an uninterrupted gently stabilised eye-level dolly FORWARD ON THE LEFT-HAND DIRT FOOTPATH. The camera physically follows the S-shaped footpath curve; always remain above solid ground, never cross the path edge or fly over the turquoise water. Ahead the camera proceeds between the enormous rooted left-hand tree and the ferns/rocks forming the right edge of the path. Distinct near-field parallax: nearby tree roots, pink orchids, pebbles and fallen leaves MOVE PAST THE CAMERA and EXIT THE FIELD OF VIEW, while the river remains consistently to the RIGHT and the distant waterfalls and blue planet remain relatively steady. Continuous visible ground translation across the entire shot, same smooth pace, no locked-off zoom, no drifting sideways toward water, no orbit, no teleport, no jump cuts and no mid-clip geometry morphing.\n\nALIVE NATURAL WORLD: The stream flows strongly DOWNSTREAM through every second of the clip. White foamy water RUNS OVER each cascade and tumbles around fixed mossy boulders; visible fast-moving ripples, changing foam shapes, eddies, splashes and traveling reflections advance continuously through the right-hand river. The waterfall streams are constantly FALLING, mist slowly swirls. Small living motions in foreground greenery: a soft warm breeze sways leaf tips, ferns, orchid stems and the hanging vines at slightly different timings, NOT a static photograph. Tree trunks, riverbank rocks, mountains and fixed geometry stay stationary in the world. Fine vivid textures, realistic fluid dynamics, stable sunlight, detailed moss, crisp foliage without halos. Give water motion and leaf motion their own independent animation, separate from camera tracking. No frozen water, no frozen plants, no scene freeze, no sliding world texture, no object replacement, no morph, no flicker, no text or watermark. First/last exact visual consistency is critical.\n\noverall_soundscape: Constant lively river current, bubbling rapids and waterfalls, gentle breeze and leaves, no dialogue.\nnon_diegetic_music: None; original score added later.",
+      "width": 1536,
+      "height": 864,
+      "length": 124
+    }
+  },
+  "9": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 12802742726693
+    }
+  },
+  "10": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "7",
+        0
+      ],
+      "conditioning": [
+        "8",
+        0
+      ]
+    }
+  },
+  "11": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "lcm"
+    }
+  },
+  "12": {
+    "class_type": "ManualSigmas",
+    "inputs": {
+      "sigmas": "1.0, 0.972973, 0.923077, 0.8, 0.571429, 0.333333, 0.0"
+    }
+  },
+  "13": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "9",
+        0
+      ],
+      "guider": [
+        "10",
+        0
+      ],
+      "sampler": [
+        "11",
+        0
+      ],
+      "sigmas": [
+        "12",
+        0
+      ],
+      "latent_image": [
+        "8",
+        1
+      ]
+    }
+  },
+  "14": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ]
+    }
+  },
+  "15": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "6",
+        0
+      ]
+    }
+  },
+  "16": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "14",
+        0
+      ],
+      "audio": [
+        "15",
+        0
+      ],
+      "fps": 24,
+      "bit_depth": "auto",
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none"
+    }
+  },
+  "17": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "16",
+        0
+      ],
+      "filename_prefix": "NOCTERRA_V13/NOCTERRA_V13_PATH_LEFT_WATER_WIND",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}
