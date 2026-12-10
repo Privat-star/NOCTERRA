@@ -1,0 +1,194 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "ANKER_00_00M_VISUELL_2048x1152.png"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "ANKER_01_05M_VISUELL_2048x1152.png"
+    }
+  },
+  "3": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "4": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "5": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "7": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "3",
+        0
+      ],
+      "lora_name": "pika_h3_flex_fl2va_v1_bf16.safetensors",
+      "strength_model": 1
+    }
+  },
+  "8": {
+    "class_type": "MiniMaxH3ImageToVideo",
+    "inputs": {
+      "clip": [
+        "4",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ],
+      "first_frame": [
+        "1",
+        0
+      ],
+      "last_frame": [
+        "2",
+        0
+      ],
+      "prompt": "How the reference pictures align with the target video: Image ONE is the exact initial view at t=0. Image TWO is the next view at t=5.17 seconds. Both source keyframes are high-quality 2048x1152 projections of ONE identical original 3840x2160 landscape. They show identical trunks, fixed mossy rocks, riverbanks, flowers, waterfall cliffs and blue planet. This is segment {SEGMENT} of a FOUR-segment continuous forward journey. The camera must make visible progress along the LEFT path, not stand still.\n\nintegrated_multimodal_description: [Shot 1] Uninterrupted photorealistic forward dolly along the LEFT river-bank footpath, at a constant measurable ON-SCREEN speed for the entire 5.17 seconds; the ground and nearest rocks visibly pass beneath and beside the lens from beginning to end. Preserve ALL landmark identities; physically stable mossy boulders, original purple orchids, giant trees, rock formations, path geometry, waterfalls and huge blue planet. Distinct near/middle/far parallax of roots, leaves, rocks and background. The turquoise river on the RIGHT is ACTIVE, FAST-FLOWING, NOT A STILL PHOTO: water visibly travels continuously downstream through the entire shot, white foam curls, breaks and passes over stationary rock edges, small eddies swirl, sparkling highlights drift rapidly along the current, nearby tiny waterfalls gush and spray without interruption. Every moment has continuous water FLOW, not just shimmer or a static texture. Camera travel stays steady, no zoom-only move, no pauses, no pan, no dolly backward, no horizon tilt, no jump cut, no final-frame snap, no melting or morphing, no sudden tree/stone reposition, no flicker, no invented objects. Photorealistic fine leaf veins, clear river texture, detailed moss and lichen, stable sunshine, sharp high-frequency details without oversharpening, same vivid yet natural grading throughout. Prefer honest coherent progression and continuous rippling water over literal distance claims.\n\noverall_soundscape: Continuously rushing and gurgling turquoise river with overlapping tiny waterfall cascades, light breeze rustling leaves, no dialogue or music.\n\nnon_diegetic_music: None; original score added later.",
+      "width": 2048,
+      "height": 1152,
+      "length": 124
+    }
+  },
+  "9": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 12802742726693
+    }
+  },
+  "10": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "7",
+        0
+      ],
+      "conditioning": [
+        "8",
+        0
+      ]
+    }
+  },
+  "11": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "lcm"
+    }
+  },
+  "12": {
+    "class_type": "ManualSigmas",
+    "inputs": {
+      "sigmas": "1.0, 0.972973, 0.923077, 0.8, 0.571429, 0.333333, 0.0"
+    }
+  },
+  "13": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "9",
+        0
+      ],
+      "guider": [
+        "10",
+        0
+      ],
+      "sampler": [
+        "11",
+        0
+      ],
+      "sigmas": [
+        "12",
+        0
+      ],
+      "latent_image": [
+        "8",
+        1
+      ]
+    }
+  },
+  "14": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ]
+    }
+  },
+  "15": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "6",
+        0
+      ]
+    }
+  },
+  "16": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "14",
+        0
+      ],
+      "audio": [
+        "15",
+        0
+      ],
+      "fps": 24,
+      "bit_depth": "auto",
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none"
+    }
+  },
+  "17": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "16",
+        0
+      ],
+      "filename_prefix": "NOCTERRA_V12/SEG_01",
+      "format": "mp4",
+      "codec": {
+        "codec": "h264",
+        "encoding": {
+          "crf": 12
+        }
+      }
+    }
+  }
+}
