@@ -1,0 +1,11 @@
+# NOCTERRA — Continuity01, overlap Canny (2026-12-19)
+
+Director decision: defer creatures. Prove near-invisible clip joins without noticeable quality loss before all other artistic/production development. Do not repeat isolated I2V or recursive Extend tests.
+
+## Existing footage analysis (no GPU rendering)
+Original native I2V 2afd1164-3922-4741-936a-0aee3805b85c.mp4 193 frames; its Extend02 47e2c983-0d48-46e9-9ba2-d57fa8cd7f1e.mp4 289 frames; favored Canny e93db4b2-82fd-4e3f-970f-6b804f03e116.mp4 193 frames. All 1024x576, 24 fps. Same-time luminance MAE Original vs Extend at t=5: 3.33; 6: 2.80; 7: 3.71; 7.5: 13.07; 8: 21.20. Candidate direct cut at 7.0s: adjacent pair MAE 14.95, comparable to local native frame differences, but motion/texture continuity still requires visual playback. Canny vs existing Extend at 7s MAE 29.28: do not incorrectly join these different sources. The previously generated extension remains soft; a better splice cannot restore those pixels.
+
+## New pilot
+Use existing original untouched. Extract frame 120 (5.000s) from original to PNG, extract frames 120 to 288 inclusive (169 frames, ~7s) from its existing extension for guide; H264 CRF12. Use LTX Desktop Video Guide, LTX 2.5 Fast, Canny edges, Original, strength 1.0, audio Off, Seed 42 locked. No new Extend render; no new model; no creature. Prompt describes exact environment, existing forward path and speed, stable textures, water motion. This combines overlap-selective repair and guide conditioning, not previously tested as a joined workflow. Candidate output must be compared in overlapping original seconds 5–8, and then choose a match with coherent motion and comparable detail. If no good overlap, do not force transition or retest same settings. If successful, repeat method with current preferred Canny source and its own continuation only, not mismatched older footage.
+
+Prepared named folder and verified ZIP NOCTERRA_CONTINUITY_01.zip (14,015,380 bytes), original file bit-identical, guide and PNG validated; contains instructions and prompt. Private package not published to public repo. No new AI render started, no successful join claimed. World-first remains fallback.
