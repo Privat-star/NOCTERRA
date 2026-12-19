@@ -1,0 +1,39 @@
+NOCTERRA - AMUSE Test 11 | Version 1.0 | 2026-12-19
+
+1. ZIP vollstaendig entpacken.
+2. AMUSE normal beenden (keinen laufenden Render abbrechen).
+3. NOCTERRA_TEST11_START.bat doppelklicken.
+4. In AMUSE Video > Bild zu Video oeffnen.
+5. Die gruene TEST 11 - VORLAGE aus dem unteren Verlauf auf
+   den Einstellungsbereich ziehen, nicht auf das Startbildfeld.
+6. Bei Modellwechsel die Modelle aus der Vorlage laden.
+7. Vor dem Rendern Werte und RTX 4090 / Speicher Auto oder Niedrig
+   kontrollieren. Danach Generieren.
+
+Die Vorlage ist ein klar beschriftetes einsekundiges Platzhaltervideo,
+kein berechneter Film. AMUSEs native Verlaufs-Wiederherstellung liest
+die neuen Einstellungen, den Prompt, Seed, Modell-ID und das Startbild.
+Originale Historie und Settings.json werden nicht ueberschrieben.
+Das Programm muss geschlossen sein, um die Vorlage zu registrieren.
+Der Starter braucht einen vorhandenen LTX-2.5-Distilled-Q8 I2V-Verlauf
+und AMUSE 4.3.0; bei fehlenden Voraussetzungen stoppt er.
+
+Soll: 768x448, 241 Frames, 24 FPS (ca. 10 Sekunden), 8 Schritte,
+Euler, Guidance 1, Seed 42871, nur Startbild; keine LoRA, kein Chunking,
+kein Upscale, keine zusaetzliche Kreatur, Cache deaktiviert.
+AMUSE kann bei der Wiederherstellung Modellgrenzen anwenden.
+Speicher/GPU und die aktuell gewaehlte Q8-Quantisierung bleiben
+durch AMUSE bestimmt. Keine Downloads oder Treiberinstallationen.
+
+Das alte Original (STARTBILD.webp) ist enthalten, fuer den Test wurde
+es proportional skaliert und am Rand leicht beschnitten.
+
+Quellen fuer AMUSE 4.3.0:
+https://github.com/saddam213/AmuseAI/blob/v4.3.0/Amuse.App/Views/ViewBaseDiffusion.cs
+https://github.com/saddam213/AmuseAI/blob/v4.3.0/Amuse.App/Services/HistoryService.cs
+https://github.com/saddam213/AmuseAI/blob/v4.3.0/Amuse.App/Controls/DiffusionInputControl.xaml.cs
+
+Status: Quellcode-basierter Prototyp. Nicht unter Windows/AMUSE
+ausgefuehrt oder als tatsaechlicher Render getestet. Bei STOPP
+bitte Screenshot schicken. Eine Vorlage kann in AMUSE wie ein
+normaler Verlaufseintrag entfernt werden. Keine alten Dateien loeschen.

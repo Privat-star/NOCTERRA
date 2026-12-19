@@ -1,0 +1,5 @@
+# AMUSE Test 11 one-click package v1.0
+
+2026-12-19. Source-verified prototype, not executed on Windows or with AMUSE. Uses AMUSE v4.3.0 native history restore (new labelled placeholder, original model ID, input path, options). No existing settings/history overwritten, no downloads, no unattended render. User must drag the template to the Image-to-Video options and verify values before Generate. Memory/GPU are unchanged. Prompt deliberately excludes animals because original V13 start image has no visible reptile. Start frame is proportionally resized and slightly center-cropped from 1536x864 to 768x448. Package contains original and input image plus 1 s clearly labelled placeholder; ZIP saved separately for download. Requires installed LTX-2.5 Distilled Q8_0 and earlier matching I2V history. Source links in ANLEITUNG.txt.
+
+Validation: exact model metadata and restore schema checked against release v4.3.0, ZIP CRC verified, placeholder media checked via ffprobe, original SHA-256 confirmed. No new rendering performed.
