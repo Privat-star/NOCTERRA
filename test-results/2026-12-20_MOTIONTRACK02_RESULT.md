@@ -1,0 +1,5 @@
+# Motion Track 02 – Ergebnis
+
+Datei 067fac97-80d2-4bc1-bd96-d3c433321924.mp4, 1024×576, 24 fps, 145 Frames, 6.041667 s. In LTX Desktop fertiggestellt. Motiv visuell konsistent; Vordergrundkaskade wird tatsächlich passiert, Blick danach auf türkisfarbenen Pool und nächste Kaskade. Keine offensichtliche starke Strukturverschlechterung im betrachteten Schlussbild. Aber trotz linearem Tempo wieder Abbremsen gegen Ende.
+
+FFmpeg SSIM benachbarter Frames in 512×288, je Sekunde Mittelwert 0.98252, 0.96689, 0.96695, 0.97520, 0.98770, 0.99616; letzte Sekunde Minimum 0.99280. Anstieg der Ähnlichkeit zeigt geringere Bildänderungen, nicht allein Kamerageschwindigkeit. Start-Ende SSIM 0.41577. Erstes Bild MT02 im Vergleich mit MT01 Frame 72–131: beste Übereinstimmung bei 3.9167 s (Frame 94, ca. 0.98); Alternativen 3.96 s (0.96), 3.88 s (0.95), 4.00 s (0.91). Somit konkreter Schnittkandidat, noch nicht als flüssiger Schnitt gerendert oder angesehen. Vor weiterer Kette kurze Verbindung prüfen; Bewegung am Ende nicht übernehmen. Originale unverändert.
