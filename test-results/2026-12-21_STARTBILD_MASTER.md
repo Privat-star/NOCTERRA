@@ -1,0 +1,5 @@
+# NOCTERRA – neuer Startbild-Master (21.12.2026)
+
+Original: NOCTERRA_V13_START_1536x864.webp, 1536 × 864 (1,33 MP). Originalkomposition mit Sandweg, Fluss, Orchideen, Planet und Wasserfällen dient als Referenz für eine detailreichere KI-Neuberechnung. Ergebnis nativ 1672 × 941, anschließend Lanczos-Skalierung auf exakt 3840 × 2160 als PNG (NOCTERRA_START_MASTER_4K.png, 13.898.003 Bytes). Kein natives 4K-Rendering; zusätzliche Bilddetails werden in der KI-Neuberechnung erzeugt, nicht durch die reine Skalierung. Einzelformen und Texturen können gegenüber der Vorlage abweichen. Original bleibt erhalten.
+
+Nächster Test: 6 Sekunden bei 24 fps, LTX 2.5 Fast, Image to Video, 720p falls verfügbar andernfalls 540p, Startbild allein, keine Kreaturen. Bestehenden Sandweg verfolgen, stetige moderate Vorwärtsfahrt ohne Zoom, Wasser und Kaskaden kontinuierlich animieren. Der niedrigere Rendermaßstab dient ausschließlich dem Bewegungstest, nicht als Nachweis der endgültigen 4K-Qualität. Den fertigen Clip mit Fokus auf Bewegung und Schärfeerhalt prüfen. Noch nicht gerendert.
