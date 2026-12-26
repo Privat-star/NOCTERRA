@@ -23,7 +23,7 @@ scene.render.resolution_percentage = 50
 scene.render.fps = 24
 scene.frame_start, scene.frame_end = 1, 720
 scene.render.image_settings.file_format = 'PNG'
-scene.render.filepath = '//preview/frames/'
+scene.render.filepath = '//render/NOCTERRA_'
 scene.world = bpy.data.worlds.new('NOCTERRA Sky')
 scene.world.use_nodes = True
 nodes = scene.world.node_tree.nodes
@@ -212,13 +212,23 @@ for frame in range(1,721):
     camera.keyframe_insert(data_path='rotation_quaternion',frame=frame)
 for frame,name in ((1,'START'),(241,'10 seconds'),(481,'20 seconds'),(697,'29 seconds')):
     scene.timeline_markers.new(name,frame=frame)
+bpy.ops.mesh.primitive_plane_add(size=200, location=(0,30,-.32))
+floor=bpy.context.object
+floor.name='Ground foundation'
+floor.data.materials.append(soil)
+bpy.ops.object.select_all(action='DESELECT')
+camera.select_set(True)
+bpy.context.view_layer.objects.active=camera
+scene.sync_mode='FRAME_DROP'
 scene.frame_set(1)
 for screen in bpy.data.screens:
     for area in screen.areas:
         if area.type=='VIEW_3D':
             area.spaces.active.region_3d.view_perspective='CAMERA'
+            area.spaces.active.shading.type='SOLID'
+            area.spaces.active.shading.color_type='MATERIAL'
 
-dest=Path(r'H:\NOCTERRA\V20_2_BLENDER')
+dest=Path(__file__).resolve().parent
 if not dest.is_dir():
     raise RuntimeError('Expected project folder not found; no file saved.')
 out=dest/'NOCTERRA_V20_2_MOTION_BLOCKOUT.blend'
